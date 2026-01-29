@@ -1,29 +1,48 @@
-# ZAIN AHMAD FAHREZI PORTFOLIO PROJECT
+# Naseer Ali — Personal Portfolio Website
 
-This is a React project developed using Vite — a modern build tool known for its high performance, Hot Module Replacement (HMR) support, and fast development time.
+Welcome to my personal portfolio website!  
+This repository contains the source code for **my professional portfolio**, built with **React and Vite**, and deployed live at:
 
-> ⚠️ This project is still under **active development**. Please do not copy, plagiarize, or redistribute any part of this project **without proper credit or permission from the author.**
-
----
-
-## 📆 Technologies Used
-
-* ⚛️ [React](https://react.dev/)
-* ⚡ [Vite](https://vitejs.dev/)
-* 💨 [Tailwind CSS](https://tailwindcss.com/) *(optional, if used)*
-* 🧪 [ESLint](https://eslint.org/) for static code analysis
-* 🔄 Fast Refresh (via Babel or SWC plugin)
+🌐 https://naseer-ali.netlify.app/
 
 ---
 
-## 🛠️ How to Run This Project
+## 📌 About Me
 
-1. **Clone this repository:**
+Hi, I’m **Naseer Ali** — a passionate Front-End Web Developer.  
+I build modern, responsive websites and user interfaces that help clients and employers explore my skills and work. My goal is to showcase my work and make it easy to connect with me for opportunities.
 
+---
+
+## 🛠 Technologies Used
+
+This project is built with:
+
+- ⚛️ **React**
+- ⚡ **Vite**
+- 🧠 JavaScript (ES6+)
+- 💅 CSS (or any specific framework you used, like Tailwind CSS, if applicable)
+
+---
+
+## 🚀 Features
+
+- Modern and intuitive UI
+- Responsive design for all screen sizes
+- Smooth navigation and section components
+- Showcases projects, skills, and contact information
+
+---
+
+## ▶️ How to Run Locally
+
+1. **Clone this repository**
    ```bash
-   git clone https://github.com/username/repo-name.git
-   cd repo-name
-   ```
+   git clone https://github.com/naseer943/My-Portfolio.git
+
+---
+
+
 
 2. **Install dependencies:**
 
@@ -37,7 +56,7 @@ This is a React project developed using Vite — a modern build tool known for i
    npm run dev
    ```
 
-   Then open your browser at: [http://localhost:5173](http://localhost:5173)
+   Then open your browser at: [http://localhost:5173](http://localhost:5174)
 
 4. **Build for production (optional):**
 
@@ -49,7 +68,7 @@ This is a React project developed using Vite — a modern build tool known for i
 
 ## ❗ Copyright & License
 
-This project is an original work by **Zain Ahmad Fahrezi** and is intended for personal reference use only.
+This project is an original work by **Naseer Ali** and is intended for personal reference use only.
 
 🚫 **Strictly prohibited to plagiarize, reupload, or use any part of the code without proper credit or permission.**
 
@@ -65,18 +84,9 @@ Thank you for respecting the developer's work! 🙏
 
 ---
 
-## 💖 Support the Developer
+👨‍💻 Contact
 
-If you find this project helpful and wish to support:
-
-* 💳 **Dana:** 0896-0433-2830
-* 🏦 **BRI Bank Account:** 0342 0107 8321 503 (Zain Ahmad Fahrezi)
-* Paypal : paypal.me/zainahmadfahrezi
-
-Your support mePayns a lot and helps me continue building open-source projects. Thank you! 🙌
-
-## 🌐 Social Media
-
-* 💼 [LinkedIn](https://www.linkedin.com/in/zainahmadfahrezi)
-* 📸 Instagram: [@zain.ahmadf](https://www.instagram.com/zain.ahmadf)
-* 🎥 TikTok: [@zainahmad.f](https://www.tiktok.com/@zainahmad.f)
+Name: Naseer Ali
+📧 Email: your email here
+🔗 GitHub: https://github.com/naseer943
+🌍 Portfolio: https://naseer-ali.netlify.app/
