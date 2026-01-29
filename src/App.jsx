@@ -9,10 +9,10 @@ import Lanyard from './components/Lanyard/Lanyard';
 import Skills from './components/Skills';
 import { ButtonMovingBorder } from './components/MovingBorderButton';
 import { motion } from "framer-motion";
-// Tambahkan FaCube untuk ikon tombol
+// Add FaCube for button icon
 import { FaGithub, FaInstagram, FaLinkedin, FaDownload, FaBriefcase, FaCode, FaCertificate, FaGlobe, FaArrowRight, FaCube } from 'react-icons/fa';
 import ProfileCard from './components/ProfileCard/ProfileCard';
-import ZAINFIX from './assets/images/ZAINFIX.png';
+import Naseer from './assets/images/Naseer.png';
 import { IconCloud } from './components/IconCloud';
 import Spline from '@splinetool/react-spline';
 import { VelocityScroll } from './components/VelocityScroll';
@@ -22,15 +22,15 @@ import { NavbarProvider } from './contexts/NavbarContext';
 import { AdminProvider } from './contexts/AdminContext';
 
 function App() {
-  // 1. State untuk mengontrol visibilitas aset 3D (default: aktif)
+  // 1. State to control the visibility of 3D assets (default: active)
   const [is3dEnabled, setIs3dEnabled] = useState(true);
 
-  // Fungsi untuk toggle state
+  // Function to toggle state
   const toggle3dAssets = () => {
     setIs3dEnabled(prev => !prev);
   };
 
-  // Data untuk card statistik
+  // Data for statistical cards
   const stats = [
     { icon: <FaCode />, value: "13", title: "TOTAL PROJECTS", description: "Innovative web solutions crafted" },
     { icon: <FaCertificate />, value: "13", title: "CERTIFICATES", description: "Professional skills validated" },
@@ -41,12 +41,12 @@ function App() {
     <AdminProvider>
       <NavbarProvider>
         <div className="relative min-h-screen bg-[#060010] overflow-hidden">
-          {/* LAPISAN 1: BACKGROUND ANIMASI */}
+          {/* LAYER 1: ANIMATION BACKGROUND */}
           <div className="absolute inset-0 z-0">
             <Squares speed={0.3} squareSize={35} direction="diagonal" borderColor="rgba(255, 255, 255, 0.03)" hoverFillColor="rgba(31, 137, 187, 0.53)" />
           </div>
           
-          {/* 2. Tombol untuk mengaktifkan/menonaktifkan aset 3D */}
+          {/* 2. Button to enable/disable 3D assets */}
           <button
             onClick={toggle3dAssets}
             title={`Toggle 3D Assets (${is3dEnabled ? 'On' : 'Off'})`}
@@ -59,14 +59,14 @@ function App() {
             <FaCube className="h-5 w-5" />
           </button>
 
-          {/* HEADER FIXED DI ATAS MAIN */}
+          {/* FIXED HEADER ABOVE MAIN */}
           <Header />
 
           {/* MAIN CONTENT */}
           <main className="relative z-10 px-8 max-w-7xl mx-auto">
-            {/* BAGIAN HERO */}
+            {/* HERO PART */}
             <section id="home" className="flex flex-col md:flex-row items-center gap-10 pt-20 pb-16 lg:pt-0 lg:pb-20">
-              {/* Blok Teks */}
+              {/* Text Block */}
               <div className="flex-1 text-white space-y-6 pt-16 md:pt-40 order-last md:order-none">
                 {/* ... konten teks hero ... */}
                 <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7, delay: 0.1, ease: "easeOut" }}>
@@ -79,34 +79,40 @@ function App() {
                 <motion.div initial={{ opacity: 0, x: 60 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7, delay: 0.4, ease: "easeOut" }}>
                     <GradientText colors={["#40f2ffff", "#4079ff", "#40fffcff", "#4079ff", "#40f9ffff"]} animationSpeed={3} className="custom-class font-cascadia font-bold" />
                 </motion.div>
-                <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.55, ease: "easeOut" }}>
+                <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.55, ease: "easeOut" }} >
                     <TextGenerateEffect words={'I craft responsive and visually engaging websites using React, Tailwind CSS, and modern web technologies.'} />
                 </motion.div>
                 <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7, delay: 0.7, ease: "easeOut" }}>
                     <Skills />
                 </motion.div>
                 <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 1.0, ease: "easeOut" }} className="flex flex-row gap-4 mt-8">
-                    <a href="https://github.com/ZainAhmadF28" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" className="group relative flex h-12 w-12 items-center justify-center rounded-full border border-slate-700 bg-slate-900/[0.8] text-white transition-all duration-300 hover:border-cyan-400 hover:bg-slate-800 hover:shadow-[0_0_24px_2px_#00ffdc]">
+                    <a href="https://github.com/naseer943" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" className="group relative flex h-12 w-12 items-center justify-center rounded-full border border-slate-700 bg-slate-900/[0.8] text-white transition-all duration-300 hover:border-cyan-400 hover:bg-slate-800 hover:shadow-[0_0_24px_2px_#00ffdc]">
                         <FaGithub className="h-6 w-6 text-slate-400 transition-all duration-300 group-hover:text-cyan-300" />
                     </a>
-                    <a href="https://instagram.com/zain.ahmadf" target="_blank" rel="noopener noreferrer" aria-label="Instagram Profile" className="group relative flex h-12 w-12 items-center justify-center rounded-full border border-slate-700 bg-slate-900/[0.8] text-white transition-all duration-300 hover:border-cyan-400 hover:bg-slate-800 hover:shadow-[0_0_24px_2px_#00ffdc]">
+                    <a href="https://instagram.com/naseer.ali99" target="_blank" rel="noopener noreferrer" aria-label="Instagram Profile" className="group relative flex h-12 w-12 items-center justify-center rounded-full border border-slate-700 bg-slate-900/[0.8] text-white transition-all duration-300 hover:border-cyan-400 hover:bg-slate-800 hover:shadow-[0_0_24px_2px_#00ffdc]">
                         <FaInstagram className="h-6 w-6 text-slate-400 transition-all duration-300 group-hover:text-cyan-300" />
                     </a>
-                    <a href="https://linkedin.com/in/zainahmadfahrezi" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" className="group relative flex h-12 w-12 items-center justify-center rounded-full border border-slate-700 bg-slate-900/[0.8] text-white transition-all duration-300 hover:border-cyan-400 hover:bg-slate-800 hover:shadow-[0_0_24px_2px_#00ffdc]">
+                    <a href="https://linkedin.com/in/naseer-ali99" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" className="group relative flex h-12 w-12 items-center justify-center rounded-full border border-slate-700 bg-slate-900/[0.8] text-white transition-all duration-300 hover:border-cyan-400 hover:bg-slate-800 hover:shadow-[0_0_24px_2px_#00ffdc]">
                         <FaLinkedin className="h-6 w-6 text-slate-400 transition-all duration-300 group-hover:text-cyan-300" />
                     </a>
                 </motion.div>
               </div>
 
-              {/* 3. Render Lanyard secara kondisional */}
-              <div className="hidden lg:flex flex-1 justify-center h-[600px] w-full order-first lg:order-none">
+              {/* 3. Conditional rendering of Lanyard */}
+              {/* <div className="hidden lg:flex flex-1 justify-center h-[600px] w-full order-first lg:order-none">
                 {is3dEnabled && (
                   <Lanyard position={[0, 0, 15]} gravity={[0, -40, 0]} fov={18} transparent={true} />
                 )}
+              </div> */}
+
+              <div className="flex-1 flex justify-center items-center h-full w-full order-first md:order-none">
+                <ProfileCard avatarUrl={Naseer} />
               </div>
+
+              
             </section>
 
-            {/* BAGIAN ABOUT ME BARU */}
+            {/* ABOUT ME */}
             <section
               id="about"
               className="py-12 md:py-18 gap-0 w-full mx-0 pt-20"
@@ -160,15 +166,15 @@ function App() {
                   className={`text-white text-center md:text-left px-4 md:px-8 transition-all duration-700 ${is3dEnabled ? 'md:w-1/2' : 'md:w-2/3'}`}
                 >
                   <p className="text-2xl text-gray-300 font-moderniz my" style={{ textShadow: "2px 2px 0 #000754, 4px 4px 0 #4079ff, 0 4px 12px #40ffaa, 0 1px 0 #00ffdc" }}>Hello, I'm</p>
-                  <h3 className="text-4xl font-bold text-white my-2 font-moderniz" style={{ textShadow: "2px 2px 0 #000754, 4px 4px 0 #4079ff, 0 4px 12px #40ffaa, 0 1px 0 #00ffdc" }}>Zain Ahmad Fahrezi</h3>
+                  <h3 className="text-4xl font-bold text-white my-2 font-moderniz" style={{ textShadow: "2px 2px 0 #000754, 4px 4px 0 #4079ff, 0 4px 12px #40ffaa, 0 1px 0 #00ffdc" }}>Naseer Ali</h3>
                   <p className="text-white/80 leading-relaxed mt-4 font-cascadia text-justify">
-                    Saya adalah mahasiswa Teknik Informatika di Universitas Indo Global Mandiri Palembang yang memiliki minat besar dalam pengembangan Front-End dan teknologi web modern. Saya selalu bersemangat untuk belajar hal baru dan menciptakan solusi digital yang inovatif.
+                    Experienced Software Engineer with a strong background in web and software development. Skilled in HTML, CSS, JavaScript, MySQL, Javascript, C#, and .NET applications, I build scalable, user-friendly solutions across diverse industries. Proficient in full-stack development, backend systems, and database design, I thrive in team environments and focus on delivering impactful, business-aligned results. Always eager to learn and take on new challenges—let’s connect!.
                   </p>
                   <div className="my-6 bg-slate-900/50 border-l-4 border-[#00ffdc] p-4 rounded-r-lg italic text-white/70 font-cascadia">
                     "Whoever strives shall succeed."
                   </div>
                   <div className="flex flex-row sm:flex-row gap-4 mt-8 justify-center md:justify-start items-center">
-                    <ButtonMovingBorder as="a" href="/cv.pdf" download duration={3000} borderRadius="0.75rem" className="bg-slate-900/[0.8] border border-slate-800 text-white font-semibold flex items-center justify-center gap-2 transition-all duration-300 hover:shadow-[0_0_24px_8px_#40ffaa]">
+                    <ButtonMovingBorder as="a" href="src/assets/cv/Naseer_Resume.pdf" download duration={3000} borderRadius="0.75rem" className="bg-slate-900/[0.8] border border-slate-800 text-white font-semibold flex items-center justify-center gap-2 transition-all duration-300 hover:shadow-[0_0_24px_8px_#40ffaa]">
                       <FaDownload /> Download CV
                     </ButtonMovingBorder>
                     <ButtonMovingBorder as="a" href="#projects" duration={3000} borderRadius="0.75rem" className="bg-slate-900/[0.8] border border-slate-800 text-white font-semibold flex items-center justify-center gap-2 transition-all duration-300 hover:shadow-[0_0_24px_8px_#40ffaa]">
@@ -206,11 +212,13 @@ function App() {
             </section>
 
             {/* BAGIAN CONTACT */}
-            <Contact />
+            <section id="contact">
+              <Contact />
+            </section>
 
             {/* FOOTER */}
             <footer className="py-8 text-center text-gray-400">
-              <div className="text-sm">© {new Date().getFullYear()} Zain Ahmad Fahrezi. All rights reserved.</div>
+              <div className="text-sm">© {new Date().getFullYear()} Naseer Ali. All rights reserved.</div>
               <div className="text-xs mt-2">Built with <span className="text-red-500">♥</span> using React, Tailwind CSS, and Framer Motion.</div>
             </footer>
           </main>

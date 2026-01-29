@@ -11,7 +11,7 @@ const Preloader = ({ onFinished }) => {
   const [fadeOut, setFadeOut] = useState(false);
   // 1. State baru untuk melacak status loading Spline
   const [isAssetLoaded, setIsAssetLoaded] = useState(false);
-  const fullText = "www.zainahmadfahrezi.com";
+  const fullText = "www.naseerali.com";
 
   // 2. Fungsi yang akan dipanggil saat Spline selesai dimuat
   const handleAssetLoad = () => {
@@ -80,7 +80,7 @@ const Preloader = ({ onFinished }) => {
                 animate={{ opacity: 1, scale: 1, transition: { duration: 0.8, delay: 0.2, ease: "easeOut" } }}
                 className="text-4xl md:text-6xl font-moderniz font-bold mb-4"
               >
-                Zain Ahmad Fahrezi
+                Naseer Ali
               </motion.h1>
               <motion.div
                 initial={{ opacity: 0 }}

@@ -1,4 +1,3 @@
-// src/components/ProjectSection.jsx
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from "framer-motion";
 import { 
@@ -14,146 +13,91 @@ import { LuBadge } from "react-icons/lu";
 import { LiaLayerGroupSolid } from "react-icons/lia";
 import { useNavbar } from '../contexts/NavbarContext';
 
-// ===================================
-// DATA PROYEK (CONTOH)
-// ===================================
 const dummyProjects = [
     {
-    title: "Portfolio v2",
-    description: "Website portofolio pribadi yang dibangun dengan React, Next.js, dan Tailwind CSS, di-deploy di Vercel.",
-    tech: ["Next.js", "React", "TailwindCSS", "Framer Motion"],
-    link: "https://github.com/username/portfolio",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop",
+    title: "MyBindle",
+    description: "A social website where friendships grow, communities thrive, and moments turn into unforgettable experiences",
+    tech: ["HTML", "CSS", "Javascript", "GSAP Animation"],
+    link: "https://mybindle-app.netlify.app",
+    image: "/src/assets/project images/mybindle.png",
     category: "Web/Apps",
   },
   {
-    title: "E-Commerce API",
-    description: "RESTful API untuk platform e-commerce dengan fitur otentikasi, manajemen produk, dan transaksi.",
-    tech: ["Node.js", "Express", "MongoDB", "JWT"],
-    link: "https://github.com/username/ecommerce-api",
-    image: "https://images.unsplash.com/photo-1522199755839-a2bacb67c546?q=80&w=2072&auto=format&fit=crop",
+    title: "Skill Nexus Academy",
+    description: "A online learning platform for skill development.",
+    tech: ["HTML", "CSS", "Bootstrap", "Javascript", "PHP", "MySQL"],
+    link: "https://skill-nexus-academy.netlify.app",
+    image: "/src/assets/project images/skill-nexus.png",
     category: "Web/Apps",
   },
   {
-    title: "UI Design System",
-    description: "Merancang komponen UI yang reusable dan konsisten untuk aplikasi web menggunakan Figma.",
-    tech: ["Figma", "Storybook"],
-    link: "#",
-    image: "https://images.unsplash.com/photo-1600132806378-62402124d9e0?q=80&w=2070&auto=format&fit=crop",
+    title: "Pakistan Digital Award",
+    description: "A digital agency that specializes in creating impactful online experiences.",
+    tech: ["HTML", "CSS", "Javascript", "PHP", "MySQL"],
+    link: "https://pakistandigitalawards.com/",
+    image: "/src/assets/project images/PDA.png",
     category: "Web/Apps",
   },
   {
-    title: "3D Product Visualization",
-    description: "Desain 3D interaktif untuk showcase produk menggunakan Spline dan Blender.",
+    title: "Coming Soon",
+    description: "Coming Soon",
     tech: ["Spline", "Blender"],
     link: "#",
-    image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=2070&auto=format&fit=crop",
+    image: "https:#",
     category: "3D Design",
   },
   {
-    title: "Animated 3D Landing",
-    description: "Landing page dengan elemen 3D animasi untuk branding modern.",
+     title: "Coming Soon",
+    description: "Coming Soon",
     tech: ["Spline", "Three.js"],
     link: "#",
-    image: "https://images.unsplash.com/photo-1465101046530-73398c7f28ca?q=80&w=2070&auto=format&fit=crop",
+    image: "https:#",
     category: "3D Design",
   },
 ];
 
-// ===================================
-// DATA SERTIFIKAT ZAIN AHMAD FAHREZI
-// ===================================
 const userCertificates = [
     {
-        title: "Belajar Membuat Aplikasi Web dengan React",
-        issuer: "Dicoding Indonesia",
-        date: "Des 2024",
-        link: "/certificates/Belajar Membuat Aplikasi Web dengan React.pdf",
-        image: "/certificate-images/Belajar Membuat Aplikasi Web dengan React.jpg",
+        title: "Mastering MYSQL Database",
+        issuer: "Udemy",
+        date: "Aug 2025",
+        link: "/certificates/ Mastering in MYSQL Database.pdf",
+        image: "/certificate-images/Mastering in MYSQL Database.jpg",
     },
     {
-        title: "Belajar Dasar Pemrograman JavaScript",
-        issuer: "Dicoding Indonesia",
-        date: "Des 2024",
-        link: "/certificates/Belajar Dasar Pemrograman JavaScript.pdf",
-        image: "/certificate-images/Belajar Dasar Pemrograman JavaScript.jpg",
+        title: "Webservices API Testing with Postman",
+        issuer: "Udemy",
+        date: "Aug 2025",
+        link: "/certificates/Webservices-API-Testing-with-Postman.pdf",
+        image: "/certificate-images/Webservice Testing with Postman.jpg",
     },
     {
-        title: "Junior Web Developer (BNSP)",
-        issuer: "Badan Nasional Sertifikasi Profesi (BNSP)",
-        date: "Sep 2024",
-        link: "/certificates/SERTIFIKAT BNSP JUNIOR WEB DEVELOPER ZAIN AHMAD FAHREZI.jpeg",
-        image: "/certificate-images/SERTIFIKAT BNSP JUNIOR WEB DEVELOPER ZAIN AHMAD FAHREZI.jpg",
+        title: "Javascript 10 projects in 10 days",
+        issuer: "Udemy",
+        date: "Aug 2025",
+        link: "/certificates/Javascript 10 projects in 10 days.pdf",
+        image: "/certificate-images/Javascript 10 projects in 10 days.jpg",
     },
     {
-        title: "Belajar Membuat Front-End Web untuk Pemula",
-        issuer: "Dicoding Indonesia",
-        date: "Des 2024",
-        link: "/certificates/Belajar Membuat Front-End Web untuk Pemula.pdf",
-        image: "/certificate-images/Belajar Membuat Front-End Web untuk Pemula.jpg",
+        title: "The Complete Front-End Web Development Bootcamp",
+        issuer: "Udemy",
+        date: "Dec 2025",
+        link: "/certificates/The Complete Front-End Web Development Bootcamp.pdf",
+        image: "/certificate-images/The Complete Front-End Web Development Bootcamp.jpg",
     },
     {
-        title: "Operator Komputer Madya (BNSP)",
-        issuer: "Badan Nasional Sertifikasi Profesi (BNSP)",
-        date: "Des 2024",
-        link: "/certificates/Operator Komputer Madya BNSP.jpeg",
-        image: "/certificate-images/Operator Komputer Madya BNSP.jpg",
+        title: "Big Data Hadoop Course",
+        issuer: "Udemy",
+        date: "Dec 2025",
+        link: "/certificates/Big Data Hadoop Course.pdf",
+        image: "/certificate-images/Big Data Hadoop Course.jpg",
     },
     {
-        title: "Belajar Dasar Data Science",
-        issuer: "Dicoding Indonesia",
-        date: "Okt 2024",
-        link: "/certificates/Belajar Dasar Data Science.pdf",
-        image: "/certificate-images/Belajar Dasar Data Science.jpg",
-    },
-    {
-        title: "Belajar Dasar Structured Query Language (SQL)",
+        title: "Color Theory Essentials: Color Theory In Interior Design A-Z",
         issuer: "Dicoding Indonesia",
         date: "Okt 2024",
-        link: "/certificates/Belajar Dasar Structured Query Language (SQL).pdf",
-        image: "/certificate-images/Belajar Dasar Structured Query Language (SQL).jpg",
-    },
-    {
-        title: "Belajar Dasar AI",
-        issuer: "Dicoding Indonesia",
-        date: "Sep 2024",
-        link: "/certificates/Belajar Dasar AI.pdf",
-        image: "/certificate-images/Belajar Dasar AI.jpg",
-    },
-    {
-        title: "Belajar Dasar Manajemen Proyek",
-        issuer: "Dicoding Indonesia",
-        date: "Sep 2024",
-        link: "/certificates/Belajar Dasar Manajemen Proyek.pdf",
-        image: "/certificate-images/Belajar Dasar Manajemen Proyek.jpg",
-    },
-    {
-        title: "Operator Komputer Madya (VSGA)",
-        issuer: "Digital Talent Scholarship",
-        date: "Agu 2024",
-        link: "/certificates/Operator Komputer Madya VSGA.pdf",
-        image: "/certificate-images/Operator Komputer Madya VSGA.jpg",
-    },
-    {
-        title: "Junior Web Developer (VSGA)",
-        issuer: "Kominfo",
-        date: "Jul 2024",
-        link: "/certificates/Junior Web Developer VSGA.pdf",
-        image: "/certificate-images/Junior Web Developer VSGA.jpg",
-    },
-    {
-        title: "Java Fundamentals",
-        issuer: "Oracle",
-        date: "Jun 2024",
-        link: "/certificates/JAVA FUNDAMENTALS.pdf",
-        image: "/certificate-images/JAVA FUNDAMENTALS.jpg",
-    },
-    {
-        title: "Belajar Dasar Pemrograman Web",
-        issuer: "Dicoding Indonesia",
-        date: "Nov 2023",
-        link: "/certificates/Belajar Dasar Pemrograman Web.pdf",
-        image: "/certificate-images/Belajar Dasar Pemrograman Web.jpg",
+        link: "/certificates/Color Theory Essentials Color Theory In Interior Design A-Z.pdf",
+        image: "/certificate-images/Color Theory Essentials Color Theory In Interior Design A-Z.jpg",
     },
 ];
 
@@ -182,9 +126,6 @@ const techStack = {
   ],
 };
 
-// ===================================
-// HELPER & ANIMATION COMPONENTS
-// ===================================
 const LineShadowText = ({ children, className, shadowColor = "#4079ff", ...props }) => {
     return (
         <motion.span
@@ -198,9 +139,6 @@ const LineShadowText = ({ children, className, shadowColor = "#4079ff", ...props
     );
 };
 
-// ===================================
-// KOMPONEN KARTU SERTIFIKAT
-// ===================================
 const CertificateCard = ({ cert, onClick }) => {
     return (
         <motion.div
@@ -250,9 +188,6 @@ const CertificateCard = ({ cert, onClick }) => {
     );
 };
 
-// ===================================
-// KOMPONEN PREVIEW MODAL SERTIFIKAT
-// ===================================
 const CertificatePreviewModal = ({ certificate, onClose }) => {
     if (!certificate) return null;
     
@@ -304,9 +239,6 @@ const CertificatePreviewModal = ({ certificate, onClose }) => {
     );
 };
 
-// ===================================
-// KOMPONEN KARTU PROYEK
-// ===================================
 const ProjectCard = ({ project }) => {
     const techIcons = {
     "Next.js": <SiNextdotjs />, "React": <FaReact />, "TailwindCSS": <SiTailwindcss />,
@@ -341,19 +273,14 @@ const ProjectCard = ({ project }) => {
     );
 };
 
-// ===================================
-// KOMPONEN UTAMA SECTION PROJECT
-// ===================================
 function ProjectSection() {
   const [activeTab, setActiveTab] = useState('Projects');
   const [projectCategory, setProjectCategory] = useState('Web/Apps');
   const [previewCertificate, setPreviewCertificate] = useState(null);
   const { hideNavbar, showNavbar } = useNavbar();
 
-  // === CHANGE START: State dan konstanta untuk Show More/Less ===
   const INITIAL_CERTIFICATES_TO_SHOW = 6;
   const [visibleCertificatesCount, setVisibleCertificatesCount] = useState(INITIAL_CERTIFICATES_TO_SHOW);
-  // === CHANGE END ===
 
   useEffect(() => {
     if (previewCertificate) {
@@ -379,7 +306,6 @@ function ProjectSection() {
     (p) => p.category === projectCategory
   );
 
-  // === CHANGE START: Handler untuk tombol Show More/Less ===
   const handleShowMore = () => {
     setVisibleCertificatesCount(userCertificates.length);
   };
@@ -387,7 +313,6 @@ function ProjectSection() {
   const handleShowLess = () => {
     setVisibleCertificatesCount(INITIAL_CERTIFICATES_TO_SHOW);
   };
-  // === CHANGE END ===
 
   return (
     <section id="project" className="py-20">
@@ -477,14 +402,14 @@ function ProjectSection() {
               {activeTab === 'Certificate' && (
                 <div className="space-y-8">
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-                    {/* === CHANGE: Menggunakan slice untuk menampilkan sertifikat yang terlihat === */}
+                    {}
                     <AnimatePresence>
                       {userCertificates.slice(0, visibleCertificatesCount).map((cert, i) => (
                         <CertificateCard key={i} cert={cert} onClick={setPreviewCertificate} />
                       ))}
                     </AnimatePresence>
                   </div>
-                  {/* === CHANGE START: Menambahkan tombol Show More/Less secara kondisional === */}
+                  {}
                   {userCertificates.length > INITIAL_CERTIFICATES_TO_SHOW && (
                     <div className="flex justify-center mt-12">
                       {visibleCertificatesCount < userCertificates.length ? (
@@ -508,7 +433,7 @@ function ProjectSection() {
                       )}
                     </div>
                   )}
-                  {/* === CHANGE END === */}
+                  {}
                 </div>
               )}
               {activeTab === 'Tech Stack' && (
