@@ -21,7 +21,7 @@ This project is built with:
 - ⚛️ **React**
 - ⚡ **Vite**
 - 🧠 JavaScript (ES6+)
-- 💅 CSS (or any specific framework you used, like Tailwind CSS, if applicable)
+- 💅 Tailwind CSS 
 
 ---
 
